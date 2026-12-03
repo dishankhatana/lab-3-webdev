@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 5rem;
+            color: #172033;
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1;
+            padding: 1rem 6%;
+            color: white;
+            background-color: #0645ad;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            margin: 0;
+            font-size: 1.4rem;
+            text-shadow: 1px 0 rgba(255, 0, 0, 0.7),
+                         -1px 0 rgba(0, 255, 0, 0.5),
+                         0 1px rgba(0, 100, 255, 0.7);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        nav a {
+            position: relative;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            transition: color 350ms ease, transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: -0.2rem;
+            left: 0;
+            height: 2px;
+            background-color: #ffd166;
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: #ffd166;
+            transform: translateY(-4px) scale(1.06);
+        }
+
+        nav a:hover::after,
+        nav a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        main {
+            width: 88%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            margin: 0.5rem 0;
+            color: #e94b20;
+            font-size: clamp(1.7rem, 4vw, 2.8rem);
+        }
+
+        .hero p {
+            margin-bottom: 0;
+        }
+
+        .profile {
+            display: flex;
+            flex: 0 0 13rem;
+            align-items: center;
+            justify-content: center;
+            width: 13rem;
+            height: 13rem;
+            border-radius: 50%;
+            color: #0645ad;
+            background-color: #dceaff;
+            font-size: 4rem;
+            font-weight: bold;
+            transition: color 500ms ease, background-color 500ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 500ms ease;
+        }
+
+        .profile:hover {
+            color: white;
+            background-color: #e94b20;
+            box-shadow: 0 1rem 2rem rgba(23, 32, 51, 0.22);
+            transform: scale(1.12) rotate(8deg);
+        }
+
+        section {
+            padding: 1.5rem 0;
+            scroll-margin-top: 6rem;
+        }
+
+        section h2 {
+            margin: 0 0 0.8rem;
+            font-size: 1.7rem;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .skill {
+            padding: 1rem;
+            border-radius: 0.4rem;
+            color: white;
+            background-color: #0645ad;
+            text-align: center;
+            transition: background-color 450ms ease, box-shadow 450ms ease, transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .skill:hover {
+            background-color: #e94b20;
+            box-shadow: 0 1rem 1.75rem rgba(23, 32, 51, 0.24);
+            transform: translateY(-10px) scale(1.04);
+        }
+
+        .skill p {
+            margin: 0;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .project {
+            padding: 1.2rem;
+            border: 1px solid #cbd2dc;
+            border-radius: 0.4rem;
+            transition: background-color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project:hover {
+            border-color: #0645ad;
+            background-color: #f3f7ff;
+            box-shadow: 0 1rem 1.75rem rgba(23, 32, 51, 0.2);
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        .project h3,
+        .project p {
+            margin: 0;
+        }
+
+        .contact a {
+            color: #0645ad;
+            transition: color 180ms ease;
+        }
+
+        .contact a:hover,
+        .contact a:focus-visible {
+            color: #e94b20;
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding: 1rem;
+            color: white;
+            background-color: #0645ad;
+            text-align: center;
+        }
+
+        footer a {
+            color: white;
+            transition: color 180ms ease;
+        }
+
+        footer a:hover,
+        footer a:focus-visible {
+            color: #ffd166;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding-top: 6rem;
+            }
+
+            .navigation {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+                padding: 2rem 0;
+            }
+
+            .profile {
+                flex-basis: 9rem;
+                width: 9rem;
+                height: 9rem;
+                font-size: 3rem;
+            }
+
+            .skills,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                scroll-margin-top: 7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <div class="navigation">
+            <p class="logo">My Portfolio</p>
+            <nav aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <h1>Hi, I am Dishan Khatana</h1>
+                <h2>Web Developer</h2>
+                <p>I am learning to build simple and useful websites.</p>
+            </div>
+            <div class="profile" aria-label="Dishan Khatana's initials">DK</div>
+        </section>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a beginner web developer who enjoys learning how websites work.
+                I like making clear, easy-to-use pages and improving my skills one
+                project at a time.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="skills">
+                <div class="skill">
+                    <strong>HTML</strong>
+                    <p>Beginner</p>
+                </div>
+                <div class="skill">
+                    <strong>CSS</strong>
+                    <p>Beginner</p>
+                </div>
+                <div class="skill">
+                    <strong>Responsive Design</strong>
+                    <p>Learning</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="projects">
+                <article class="project">
+                    <h3>My First Web Page</h3>
+                    <p>A basic page made with HTML and CSS.</p>
+                </article>
+                <article class="project">
+                    <h3>Portfolio Page</h3>
+                    <p>This page introduces me and shows what I am learning.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Contact Me</h2>
+            <p>Email: <a href="mailto:dishan@example.com">dishan@example.com</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Dishan Khatana. Thanks for visiting!</p>
+        <a href="#top">Back to top</a>
+    </footer>
+</body>
+</html>
